@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  max-width: 580px;
+  margin: 2rem auto;
+  padding: 2rem 2.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+//
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+//
+h3 {
+  margin: 1.5rem 0 0.8rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+//
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+//
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 0.9rem;
+}
+//
+input, textarea {
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  background: var(--paper);
+  width: 100%;
+}
+//
+input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+//
+.error {
+  color: var(--warn);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+//
+.backup-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+//
+.backup-row button {
+  background: var(--warn-soft);
+  color: var(--warn);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+//
+button[type="button"]:not(.backup-row button) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin: 0.8rem 0;
+}
+//
+button[type="submit"] {
+  background: var(--accent);
+  color: white;
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  width: 100%;
+  font-size: 0.95rem;
+}
+//
+button[type="submit"]:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+}
+//
+.success {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+}
+//
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.5rem 0;
+}

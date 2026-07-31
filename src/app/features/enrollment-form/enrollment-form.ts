@@ -1,4 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
 import {
   FormBuilder,
   FormControl,
@@ -9,22 +10,17 @@ import {
 @Component({
   selector: "app-enrollment-form",
   standalone: true,
-  imports: [ReactiveFormsModule], // Required — without this, Angular doesn't recognize form directives
+  imports: [ReactiveFormsModule],
   templateUrl: "./enrollment-form.html",
+  styleUrl: "./enrollment-form.scss",
 })
 export class EnrollmentForm {
-  // inject(FormBuilder) requests Angular's FormBuilder service.
-  // Similar to constructor injection in .NET (like injecting ILogger in a C# class).
   private fb = inject(FormBuilder);
+  private http = inject(HttpClient);
 
-  // Tracks whether the form was submitted (to show a success message)
   submitted = signal(false);
+  submitError = signal<string | null>(null);
 
-  // fb.nonNullable.group({...}) creates a form object.
-  // "nonNullable" ensures all values are typed as 'string' instead of 'string | null',
-  // saving you from writing null-checks everywhere.
-  //
-  // Each field is defined as: [defaultValue, validators]
   form = this.fb.nonNullable.group({
     studentId: [
       "",
@@ -36,7 +32,6 @@ export class EnrollmentForm {
     backupCourses: this.fb.array<FormControl<string>>([]),
   });
 
-  // Shortcut so you can write "this.backups" instead of "this.form.controls.backupCourses"
   get backups() {
     return this.form.controls.backupCourses;
   }
@@ -55,16 +50,31 @@ export class EnrollmentForm {
   }
 
   submit() {
-    if (this.form.valid) {
-      // getRawValue() gives the full form data, including any disabled fields.
-      // .value would silently drop disabled fields — always use getRawValue() here.
-      const payload = this.form.getRawValue();
-      console.log("Enrollment payload:", payload);
-      this.submitted.set(true);
-    } else {
-      // Forces Angular to show validation errors on every field,
-      // not just ones the user has already clicked into.
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
+      return;
     }
+
+    const raw = this.form.getRawValue();
+
+    // "STU-1234" -> 1234 (backend expects StudentId as an integer)
+    const studentIdNumber = Number(raw.studentId.replace("STU-", ""));
+    const courseIdNumber = Number(raw.courseId);
+
+    this.submitError.set(null);
+
+    this.http
+      .post(`/api/courses/${courseIdNumber}/enrollments`, {
+        studentId: studentIdNumber,
+      })
+      .subscribe({
+        next: () => this.submitted.set(true),
+        error: (err) => {
+          console.error("Enrollment failed:", err);
+          this.submitError.set(
+            "Enrollment failed. Please check the details and try again.",
+          );
+        },
+      });
   }
 }

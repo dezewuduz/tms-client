@@ -1,0 +1,110 @@
+.card {
+  background-color: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(28, 37, 54, 0.08), 0 6px 16px rgba(28, 37, 54, 0.06) !important;
+  padding: 1.4rem 1.4rem 1.2rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  // Colored top edge — classic "postcard" accent strip
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  &:hover {
+    box-shadow: 0 4px 10px rgba(28, 37, 54, 0.1), 0 14px 30px rgba(28, 37, 54, 0.1);
+    transform: translateY(-3px);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin: 0.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      &:hover { color: var(--accent); }
+    }
+  }
+
+  > p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-soft);
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  &.closed {
+    background: var(--warn-soft);
+    color: var(--warn);
+    &::before { background: var(--warn); }
+  }
+}
+
+button {
+  margin-top: 0.4rem;
+  background: var(--ink);
+  color: white;
+  align-self: stretch;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+
+  &:hover:not(:disabled) { background: var(--accent); }
+  &:disabled {
+    background: var(--line);
+    color: var(--ink-soft);
+  }
+}

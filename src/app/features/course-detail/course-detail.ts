@@ -6,6 +6,7 @@ import { RouterLink } from "@angular/router";
   standalone: true,
   imports: [RouterLink],
   templateUrl: "./course-detail.html",
+  styleUrl: "./course-detail.scss",
 })
 export class CourseDetail {
   id = input.required<string>();

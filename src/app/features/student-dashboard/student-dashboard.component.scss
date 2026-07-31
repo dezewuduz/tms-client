@@ -1,0 +1,63 @@
+.dashboard {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-2);
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  // Wrap Credits + Graduation Status in a light stat strip
+  p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0.6rem 0.6rem 0;
+    padding: 0.4rem 0.85rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+
+    // Make the number/status stand out from the label
+    &:first-of-type::after,
+    &:nth-of-type(2)::after {
+      content: "";
+    }
+  }
+
+  button {
+    display: block;
+    margin-top: 1.2rem;
+    background: var(--accent);
+    color: white;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+
+    &:hover:not(:disabled) {
+      background: darken(#2f6f4e, 6%);
+    }
+  }
+}
+
+h2 {
+  max-width: 900px;
+  margin: var(--space-4) auto var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--line);
+}
+//
+.grid {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--space-3) var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
