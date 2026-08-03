@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { EnrollmentListComponent } from './features/enrollment-list/enrollment-list';
+import { DashboardSummary } from './features/dashboard-summary/dashboard-summary';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [RouterOutlet, EnrollmentListComponent, DashboardSummary],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('tms-client');
-}
+export class App {}
