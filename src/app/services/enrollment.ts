@@ -6,12 +6,25 @@ import { Enrollment } from '../models/enrollment.model';
 @Injectable({ providedIn: 'root' })
 export class EnrollmentService {
   private http = inject(HttpClient);
-private baseUrl = 'http://localhost:5053/api/enrollments';
+  private baseUrl = 'http://localhost:5053/api/v2/enrollments';
+
   getAll(): Observable<Enrollment[]> {
     return this.http.get<Enrollment[]>(this.baseUrl);
   }
 
   approve(id: string): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${id}/approve`, {});
+  }
+
+  create(enrollment: Omit<Enrollment, 'id'>): Observable<Enrollment> {
+    return this.http.post<Enrollment>(this.baseUrl, enrollment);
+  }
+
+  update(id: string, changes: Partial<Enrollment>): Observable<Enrollment> {
+    return this.http.put<Enrollment>(`${this.baseUrl}/${id}`, changes);
+  }
+
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }
