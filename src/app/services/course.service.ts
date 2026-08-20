@@ -1,19 +1,16 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { map } from "rxjs/operators";
+import { Observable } from "rxjs";
 import { Course, CourseDetail, PagedResponse } from "../models/course.model";
+import { environment } from "../../environments/environment";
 
-// @Injectable({ providedIn: 'root' }) means Angular creates one instance of this service
-// and shares it across the entire app.
-// Similar to AddSingleton<T>() in .NET's dependency injection.
 @Injectable({ providedIn: "root" })
 export class CourseService {
-  // inject(HttpClient) requests Angular's HTTP client — same pattern as inject(FormBuilder)
   private http = inject(HttpClient);
-  private baseUrl = "http://localhost:5053/api/courses";
+  private baseUrl = `${environment.apiUrl}/courses`;
 
   getAll(page = 1, pageSize = 50) {
-    // GET /api/courses → map items[] (M6 catalogue envelope). Never accept a bare root [...].
     return this.http
       .get<PagedResponse<Course>>(this.baseUrl, {
         params: { page: page.toString(), pageSize: pageSize.toString() },
@@ -23,5 +20,9 @@ export class CourseService {
 
   getById(id: string) {
     return this.http.get<CourseDetail>(`${this.baseUrl}/${id}`);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }
