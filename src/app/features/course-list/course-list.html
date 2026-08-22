@@ -1,0 +1,19 @@
+<h2>Courses ({{ store.entities().length }})</h2>
+
+@if (store.isLoading()) {
+  <p>Loading courses...</p>
+}
+@if (store.error()) {
+  <p class="error">{{ store.error() }}</p>
+}
+
+<div class="course-grid">
+  @for (course of store.entities(); track course.id) {
+    <div class="course-item">
+      <tms-course-card
+        [course]="course"
+        (enrollClicked)="onEnroll($event)"
+        (deleteClicked)="onDelete($event)" />
+    </div>
+  }
+</div>

@@ -1,0 +1,17 @@
+<div class="login-wrapper">
+  <h2>Log In</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Username
+      <input formControlName="username" placeholder="admin">
+    </label>
+    <label>
+      Password
+      <input type="password" formControlName="password">
+    </label>
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+    <button type="submit" [disabled]="form.invalid">Log In</button>
+  </form>
+</div>

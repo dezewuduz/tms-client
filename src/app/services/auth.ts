@@ -16,8 +16,7 @@ export interface LoginRequest {
 @Injectable({ providedIn: "root" })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly base = `${environment.apiUrl}/auth`;
-
+private readonly base = `${environment.apiUrl}/v1/auth`;
   currentUser = signal<TmsUser | null>(null);
 
   hasRole(role: string): boolean {
@@ -26,12 +25,10 @@ export class AuthService {
   }
 
   async login(credentials: LoginRequest) {
-    // Server sets the HttpOnly cookie in the Set-Cookie response header
     await firstValueFrom(
       this.http.post<void>(`${this.base}/login`, credentials)
     );
 
-    // Fetch authenticated profile — browser automatically sends the cookie
     const user = await firstValueFrom(
       this.http.get<TmsUser>(`${this.base}/me`)
     );
