@@ -18,7 +18,9 @@
   >
     Enroll
   </button>
-  <button (click)="deleteClicked.emit(course())" class="delete-btn">
-    Delete
-  </button>
+  @if (auth.hasRole('Admin')) {
+    <button (click)="deleteClicked.emit(course())" class="delete-btn">
+      Delete
+    </button>
+  }
 </div>

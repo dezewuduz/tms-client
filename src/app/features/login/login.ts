@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth';
   standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './login.html',
+  styleUrl: './login.scss',
 })
 export class LoginComponent {
   private auth = inject(AuthService);
@@ -15,6 +16,8 @@ export class LoginComponent {
   private fb = inject(FormBuilder);
 
   errorMessage = signal('');
+  showPassword = signal(false);
+  submitting = signal(false);
 
   form = this.fb.nonNullable.group({
     username: ['', Validators.required],
@@ -24,12 +27,15 @@ export class LoginComponent {
   async onSubmit() {
     if (this.form.invalid) return;
     this.errorMessage.set('');
+    this.submitting.set(true);
 
     try {
       await this.auth.login(this.form.getRawValue());
       this.router.navigate(['/dashboard']);
     } catch (err: any) {
       this.errorMessage.set(err?.error?.detail ?? 'Login failed.');
+    } finally {
+      this.submitting.set(false);
     }
   }
 }

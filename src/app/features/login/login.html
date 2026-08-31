@@ -1,17 +1,67 @@
-<div class="login-wrapper">
-  <h2>Log In</h2>
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <label>
-      Username
-      <input formControlName="username" placeholder="admin">
-    </label>
-    <label>
-      Password
-      <input type="password" formControlName="password">
-    </label>
-    @if (errorMessage()) {
-      <p class="error">{{ errorMessage() }}</p>
-    }
-    <button type="submit" [disabled]="form.invalid">Log In</button>
-  </form>
+<div class="login-page">
+  <section class="brand-panel">
+    <div class="brand-content">
+      <div class="seal">TMS</div>
+      <h1>Welcome back to the Training Management System</h1>
+      <p>Track courses, manage enrollments, and keep every learner's record in one place.</p>
+    </div>
+    <span class="brand-footer">Secure staff &amp; instructor access</span>
+  </section>
+
+  <section class="form-panel">
+    <div class="login-wrapper">
+      <div class="form-header">
+        <span class="eyebrow">Staff &amp; Instructor Access</span>
+        <h2>Log in</h2>
+        <p class="subtitle">Enter your credentials to continue</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <label>
+          <span>Username</span>
+          <div class="input-shell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="8" r="3.2"/>
+              <path d="M4.5 19c1.5-3.5 4-5 7.5-5s6 1.5 7.5 5"/>
+            </svg>
+            <input formControlName="username" placeholder="admin" autocomplete="username">
+          </div>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <div class="input-shell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="5" y="10.5" width="14" height="9" rx="2"/>
+              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+            </svg>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password">
+            <button
+              type="button"
+              class="toggle-visibility"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-pressed]="showPassword()"
+              aria-label="Toggle password visibility">
+              {{ showPassword() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </label>
+
+        @if (errorMessage()) {
+          <p class="error" role="alert">{{ errorMessage() }}</p>
+        }
+
+        <button type="submit" class="submit-btn" [disabled]="form.invalid || submitting()">
+          @if (submitting()) {
+            <span class="spinner"></span> Signing in…
+          } @else {
+            Log in
+          }
+        </button>
+      </form>
+    </div>
+  </section>
 </div>
