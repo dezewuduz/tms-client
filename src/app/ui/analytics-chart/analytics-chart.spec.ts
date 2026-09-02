@@ -13,6 +13,10 @@ describe('AnalyticsChart', () => {
 
     fixture = TestBed.createComponent(AnalyticsChart);
     component = fixture.componentInstance;
+
+    // Set the required "data" input before Angular tries to render the template
+    fixture.componentRef.setInput('data', []);
+
     await fixture.whenStable();
   });
 

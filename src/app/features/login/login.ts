@@ -25,17 +25,21 @@ export class LoginComponent {
   });
 
   async onSubmit() {
-    if (this.form.invalid) return;
-    this.errorMessage.set('');
-    this.submitting.set(true);
+  if (this.form.invalid) return;
+  this.errorMessage.set('');
+  this.submitting.set(true);
 
-    try {
-      await this.auth.login(this.form.getRawValue());
+  try {
+    await this.auth.login(this.form.getRawValue());
+    if (this.auth.hasRole('Instructor') || this.auth.hasRole('Admin')) {
+      this.router.navigate(['/instructor-dashboard']);
+    } else {
       this.router.navigate(['/dashboard']);
-    } catch (err: any) {
-      this.errorMessage.set(err?.error?.detail ?? 'Login failed.');
-    } finally {
-      this.submitting.set(false);
     }
+  } catch (err: any) {
+    this.errorMessage.set(err?.error?.detail ?? 'Login failed.');
+  } finally {
+    this.submitting.set(false);
   }
+}
 }
